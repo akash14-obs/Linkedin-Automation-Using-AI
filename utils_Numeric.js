@@ -56,20 +56,38 @@ function saveAnswer(question, answer) {
 }
 
 async function handleNewQuestion(question) {
-  console.log(`No sufficiently similar question found for: "${question}". Please provide an answer.`);
-  const answer = await new Promise((resolve) => {
-    const rl = readline.createInterface({
-      input: process.stdin,
-      output: process.stdout
-    });
-    rl.question(`Answer for "${question}": `, (input) => {
-      rl.close();
-      resolve(input.trim());
-    });
-  });
-
-  saveAnswer(question, answer);
-  return answer;
+  console.log(`No sufficiently similar question found for: "${question}".`);
+  
+  // Default values for common fields
+  const defaultAnswers = {
+    'first name': 'Vasisht',
+    'last name': 'Bhat',
+    'email': 'vasishtadbhat@gmail.com',
+    'phone': '6361938904',
+    'city': 'Bengaluru',
+    'linkedin': 'https://www.linkedin.com/in/vasishta-bhat',
+    'years of experience': '1',
+    'notice period': '30',
+    'current ctc': '500000',
+    'expected ctc': '800000',
+    'location': 'Bengaluru',
+    
+  };
+  
+  // Check if question matches any default answer
+  const questionLower = question.toLowerCase();
+  for (const [key, value] of Object.entries(defaultAnswers)) {
+    if (questionLower.includes(key)) {
+      console.log(`Using default answer for "${question}": ${value}`);
+      saveAnswer(question, value);
+      return value;
+    }
+  }
+  
+  // If no default found, use empty string and log it
+  console.log(`No default answer found for "${question}". Using empty string.`);
+  saveAnswer(question, '');
+  return '';
 }
 
 // Function to calculate cosine similarity using TF-IDF, adjusted for specific keywords

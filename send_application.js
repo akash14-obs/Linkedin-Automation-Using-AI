@@ -183,35 +183,47 @@ async function getJobName(page) {
   
   //-----------------------------------1.Login-----------------------------------------------
   //1.Auto Login
-  await page.fill('input[name="session_key"]', 'wattsoneric1@gmail.com');
-  await page.fill('input[name="session_password"]', 'Vishal.qsv123');
+  await page.fill('input[name="session_key"]', 'vasishtadbhat@gmail.com');
+  await page.fill('input[name="session_password"]', 'Alvin@200123');
   await page.click('button[type="submit"]');
   
   //2.Maual Login
   //console.log('Please log in to LinkedIn manually.');
   
-  await page.waitForSelector('a.global-nav__primary-link--active', { timeout: 0 });  //Wait until the login is complete AND reaches Home Page
+  // await page.waitForSelector('a.global-nav__primary-link--active', { timeout: 0 });  //Wait until the login is complete AND reaches Home Page
   console.log('Login was Sucessfull');
   
   //---------------------------2.Go to Job Search-----------------------------------------------
   
-  await page.goto('https://www.linkedin.com/jobs/');
+  await page.goto('https://www.linkedin.com/jobs');
   
   //Action 1.JOB SEARCH KEYWORD
   
   await page.waitForTimeout(3000)
-  await page.getByRole('combobox', { name: 'Search by title, skill, or' }).click();
+  await page.click('input[placeholder="Describe the job you want"]');
   await page.waitForTimeout(3000)
 
-  await page.getByRole('combobox', { name: 'Search by title, skill, or' }).fill('Data Engineer');
-  await page.getByRole('combobox', { name: 'Search by title, skill, or' }).press('Enter');
+  await page.fill('input[placeholder="Describe the job you want"]', 'QA Automation');
+  await page.press('input[placeholder="Describe the job you want"]', 'Enter');
   await page.waitForTimeout(5000)
 
   //Action 2.Select FILTERS
   //Select EASY APPLY FILTER BY DEFAULT
-  await page.waitForSelector("//button[@aria-label='Easy Apply filter.']");
-  await page.click("//button[@aria-label='Easy Apply filter.']");
+  await page.waitForTimeout(3000);
   
+  // Try to click the Easy Apply filter button
+  try {
+    await page.click('label:has-text("Easy Apply")');
+    console.log("Easy Apply filter clicked successfully");
+  } catch (error) {
+    console.log("Easy Apply filter not found, trying alternative selector...");
+    try {
+      await page.click('button:has-text("Easy Apply")');
+      console.log("Easy Apply filter clicked successfully (alternative method)");
+    } catch (err) {
+      console.log("Could not find Easy Apply filter:", err.message);
+    }
+  }
 
   console.log("Filter applied successfully ")
   await page.waitForTimeout(3000);
@@ -224,20 +236,56 @@ async function getJobName(page) {
   while (true) {
     console.log(`Navigating to page ${currentPage}`);
 
-  const jobListings = await page.$$('//div[contains(@class,"display-flex job-card-container")]');
-  console.log(`Number of job listed on page ${currentPage}: ${jobListings.length}`);
+    // Wait for job listings to load
+    await page.waitForTimeout(3000);
+    
+    // Get the count of job listings
+    let jobListings = await page.$$('div[role="button"][tabindex="0"]');
+    const jobCount = jobListings.length;
+    console.log(`Number of job listed on page ${currentPage}: ${jobCount}`);
 
-  if (jobListings.length === 0) {
-    console.log(`No jobs found on page ${currentPage}. Exiting.`);
-    break;
-  }
+    if (jobCount === 0) {
+      console.log(`No jobs found on page ${currentPage}. Exiting.`);
+      break;
+    }
 
-  // Start applying jobs in Current Page
-  for (let job of jobListings) {
+    // Start applying jobs in Current Page
+    for (let i = 0; i < jobCount; i++) {
     
     jobCounter++;
-    console.log(`Processing job ${jobCounter} on page ${currentPage}`);
-    await job.click();
+    console.log(`Processing job ${jobCounter} (index ${i}) on page ${currentPage}`);
+    
+    try {
+      // Wait and re-fetch elements each time to avoid stale references
+      await page.waitForTimeout(2000);
+      
+      // Try to close any modals that might be blocking
+      try {
+        const closeButtons = await page.$$('button[aria-label*="Dismiss"], button[aria-label*="Close"]');
+        for (const btn of closeButtons) {
+          try {
+            await btn.click({ timeout: 1000 });
+          } catch (e) {
+            // Ignore if can't click
+          }
+        }
+      } catch (e) {
+        // Ignore if no modals found
+      }
+      
+      // Get the job element and click using JavaScript to bypass overlays
+      const jobElements = await page.$$('div[role="button"][tabindex="0"]');
+      if (jobElements[i]) {
+        await jobElements[i].evaluate(el => el.click());
+        await page.waitForTimeout(2000);
+      } else {
+        console.log(`Job at index ${i} not found, skipping.`);
+        continue;
+      }
+    } catch (error) {
+      console.log(`Could not click job at index ${i}: ${error.message}. Skipping.`);
+      continue;
+    }
     
     //----------------------------------CASE 1: ALREADY APPLIED----------------
     
@@ -253,7 +301,8 @@ async function getJobName(page) {
     let easyApplyButton
 
     try{
-      easyApplyButton = await page.waitForSelector('button.jobs-apply-button', { timeout: 5000 });
+      // Try to find Easy Apply link by aria-label
+      easyApplyButton = await page.waitForSelector('a[aria-label*="Easy Apply"]', { timeout: 5000 });
       await easyApplyButton.click();
     }catch(error){
       console.log('No Easy Apply button found or failed to click. Skipping this job.');
@@ -270,7 +319,7 @@ async function getJobName(page) {
     const emailLabel = await page.$('label:has-text("Email address")') || await page.$('label:has-text("Email")');
     if (emailLabel) {
       const emailInputId = await emailLabel.getAttribute('for');
-      await page.selectOption(`#${emailInputId}`, 'wattsoneric1@gmail.com');
+      await page.selectOption(`#${emailInputId}`, 'vasishtadbhat@gmail.com');
     }
 
     // 2.Attempt to select the phone country code from the dropdown
@@ -285,7 +334,7 @@ async function getJobName(page) {
     }
 
     // 3.Check for both possible phone labels and fill in the phone number
-    await fillPhoneNumber(page, '9390365005');
+    await fillPhoneNumber(page, '6361938904');
 
     // 4.Attach Resume
     //No need to attach resume every time its Auto Attached ; commented to reduce unnecessary WAIT

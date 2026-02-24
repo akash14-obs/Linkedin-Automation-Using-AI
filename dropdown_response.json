@@ -1,6 +1,6 @@
 {
   "What is your level of proficiency in English?": "Professional",
-  "Will you be able to join within 20 days?": "Yes",
+  "Will you be able to join within 20 days?": "No",
   "Notice Period less than 30 days": "Yes",
   "Must have at least 5 years experience in writing SQL queries.": "No",
   "Must have at least 5 years experience in Azure Data Engineering.": "No",
@@ -14,9 +14,18 @@
   "ADF (Azure Data Factory) experience": "Yes",
   "ADB experience": "Yes",
   "Willing to work from Office in Gurgaon location": "Yes",
-  "Email address": "wattsoneric1@gmail.com",
+  "Email address": "vasishtadbhat@gmail.com",
   "Phone country code": "India (+91)",
   "Are you located in Bangalore?": "Yes",
   "Are you ready to relocate to Ahmedabad?": "Yes",
-  "Are you an immediate joiner?": "Yes"
+  "Are you an immediate joiner?": "Yes",
+  "Describe your level of ownership across the testing lifecycle in your most recent role.": "I created test cases from requirements/user stories",
+  "Have you validated complex financial calculations as part of testing? If yes, which best describes your experience?": "Yes, including reconciliation using backend data (SQL/API)",
+  "Which of the following areas have you functionally tested in a production environment?": "Regulatory / compliance rules",
+  "Are you in Bangalore?": "Yes",
+  "We are looking to close this role urgently. Would you be able to join within 15-20 days max?": "No",
+  "Are you available to join in 2-3 weeks?": "No",
+  "Do you have a strong understanding of AI/ML principles, model lifecycle, and data pipelines?": "Yes",
+  "Do you have experience in internationalization testing?": "Yes",
+  "Do you have experience in creating and executing scripts for functional UI/UX, AI model automation and testing on testing on tablet applications?": "Yes"
 }
