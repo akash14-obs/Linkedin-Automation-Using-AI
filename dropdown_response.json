@@ -27,5 +27,12 @@
   "Are you available to join in 2-3 weeks?": "No",
   "Do you have a strong understanding of AI/ML principles, model lifecycle, and data pipelines?": "Yes",
   "Do you have experience in internationalization testing?": "Yes",
-  "Do you have experience in creating and executing scripts for functional UI/UX, AI model automation and testing on testing on tablet applications?": "Yes"
+  "Do you have experience in creating and executing scripts for functional UI/UX, AI model automation and testing on testing on tablet applications?": "Yes",
+  "Please select your total years of professional experience:": "1 year",
+  "Please select your total additional months of experience:": "2 months",
+  "Have you used AI-assisted tools (ChatGPT, Copilot, etc.) for test design or automation?": "Yes",
+  "Have you integrated automated tests into CI/CD pipelines?": "Yes",
+  "Gender": "Male",
+  "Current Job Title": "Fresher",
+  "Salutation": "Mr."
 }
