@@ -184,7 +184,7 @@ async function getJobName(page) {
   //-----------------------------------1.Login-----------------------------------------------
   //1.Auto Login
   await page.fill('input[name="session_key"]', 'vasishtadbhat@gmail.com');
-  await page.fill('input[name="session_password"]', 'Alvin@200123');
+  await page.fill('input[name="session_password"]', '');
   await page.click('button[type="submit"]');
   
   //2.Maual Login
